@@ -6,6 +6,8 @@
     <title>LeadPredictor</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
 </head>
 <body>
     <div class="app">
@@ -32,14 +34,13 @@
             
             <div class="form-group">
                 <label data-i18n="campaignStart">Campaign Start</label>
-                <input type="text" id="camp-start" value="08-May-2026">
-                <!-- Using text to mirror exact UI visually without native datepicker forced icon in some browsers, though type="date" is fine too, using text for exact styling -->
+                <input type="text" id="camp-start" value="08-May-2026" readonly>
                 <i class="fa-regular fa-calendar input-icon-right"></i>
             </div>
             
             <div class="form-group">
                 <label data-i18n="campaignEnd">Campaign End</label>
-                <input type="text" id="camp-end" value="04-Nov-2026">
+                <input type="text" id="camp-end" value="04-Nov-2026" readonly>
                 <i class="fa-regular fa-calendar input-icon-right"></i>
             </div>
             
@@ -111,6 +112,7 @@
             </div>
         </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="script.js"></script>
 </body>
 </html>
