@@ -1,5 +1,6 @@
 const elements = {
     langSelect: document.getElementById('lang'),
+    currencySelect: document.getElementById('currency'),
     revenue: document.getElementById('revenue'),
     aov: document.getElementById('aov'),
     rateLead: document.getElementById('rate-lead'),
@@ -94,6 +95,15 @@ function setupEventListeners() {
             currentLang = e.target.value;
             translateUI();
             renderChart();
+        });
+    }
+
+    if (elements.currencySelect) {
+        elements.currencySelect.addEventListener('change', (e) => {
+            const symbol = e.target.value === 'eur' ? '€' : '$';
+            document.querySelectorAll('.input-with-icon .icon').forEach(icon => {
+                icon.innerText = symbol;
+            });
         });
     }
 }
