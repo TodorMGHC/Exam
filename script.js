@@ -67,8 +67,21 @@ let currentLang = 'en';
 
 function init() {
     setupEventListeners();
+    setupCalendars();
     translateUI();
     updateCalculations();
+}
+
+function setupCalendars() {
+    flatpickr("#camp-start", {
+        dateFormat: "d-M-Y",
+        defaultDate: "08-May-2026"
+    });
+    
+    flatpickr("#camp-end", {
+        dateFormat: "d-M-Y",
+        defaultDate: "04-Nov-2026"
+    });
 }
 
 function setupEventListeners() {
