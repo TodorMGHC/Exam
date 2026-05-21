@@ -1,4 +1,5 @@
 const elements = {
+    langSelect: document.getElementById('lang'),
     revenue: document.getElementById('revenue'),
     aov: document.getElementById('aov'),
     rateLead: document.getElementById('rate-lead'),
@@ -27,14 +28,70 @@ let data = {
     prospects: 0
 };
 
+const i18n = {
+    en: {
+        language: "Language",
+        currency: "Currency",
+        campaignStart: "Campaign Start",
+        campaignEnd: "Campaign End",
+        totalRevenue: "Total Revenue",
+        avgOrderValue: "Avg. Order Value",
+        prospects: "Prospects",
+        leads: "Leads",
+        customers: "Customers",
+        leadResponseRate: "Lead Response Rate",
+        prospectResponseRate: "Prospect Response Rate",
+        months: "Months",
+        people: "people",
+        month: "Month"
+    },
+    bg: {
+        language: "Език",
+        currency: "Валута",
+        campaignStart: "Начало на кампания",
+        campaignEnd: "Край на кампания",
+        totalRevenue: "Общи приходи",
+        avgOrderValue: "Ср. стойност на поръчка",
+        prospects: "Потенциални клиенти",
+        leads: "Следи (Leads)",
+        customers: "Клиенти",
+        leadResponseRate: "Процент на отговор (Leads)",
+        prospectResponseRate: "Процент на отговор (Prospects)",
+        months: "Месеци",
+        people: "души",
+        month: "Месец"
+    }
+};
+
+let currentLang = 'en';
+
 function init() {
     setupEventListeners();
+    translateUI();
     updateCalculations();
 }
 
 function setupEventListeners() {
     ['revenue', 'aov', 'rateLead', 'rateProspect'].forEach(id => {
         elements[id].addEventListener('input', updateCalculations);
+    });
+    
+    if (elements.langSelect) {
+        elements.langSelect.addEventListener('change', (e) => {
+            currentLang = e.target.value;
+            translateUI();
+            renderChart();
+        });
+    }
+}
+
+function translateUI() {
+    const langData = i18n[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (langData[key]) {
+            el.innerText = langData[key];
+        }
     });
 }
 
@@ -92,16 +149,17 @@ function renderChart() {
     
     const gridDivsCount = 6;
     const gridSpacing = maxScale / gridDivsCount;
+    const langData = i18n[currentLang];
     
     let html = `
-        <span style="position:absolute; left:-15px; top:50%; transform:translateY(-50%) rotate(-90deg); font-size:10px; color:var(--text-dim);">Months</span>
+        <span style="position:absolute; left:-15px; top:50%; transform:translateY(-50%) rotate(-90deg); font-size:10px; color:var(--text-dim);">${langData.months}</span>
         <div class="chart-grid">
     `;
     
     // Grid Lines
     for (let i = 0; i <= gridDivsCount; i++) {
         const val = Math.round(i * gridSpacing);
-        html += `<div class="grid-line"><span>${val > 0 ? val + ' people' : '0 people'}</span></div>`;
+        html += `<div class="grid-line"><span>${val > 0 ? val + ' ' + langData.people : '0 ' + langData.people}</span></div>`;
     }
     html += `</div>`;
     
@@ -149,11 +207,13 @@ window.showTooltip = function(e, month, p, l, c) {
     const tooltip = document.getElementById('chart-tooltip');
     if(!tooltip) return;
     
+    const langData = i18n[currentLang];
+    
     tooltip.innerHTML = `
-        <div style="color: #c4cde0; margin-bottom: 3px;">Month #${month}</div>
-        <div>Prospects: ${p}</div>
-        <div>Leads: ${l}</div>
-        <div>Customers: ${c}</div>
+        <div style="color: #c4cde0; margin-bottom: 3px;">${langData.month} #${month}</div>
+        <div>${langData.prospects}: ${p}</div>
+        <div>${langData.leads}: ${l}</div>
+        <div>${langData.customers}: ${c}</div>
     `;
     
     const rect = e.currentTarget.getBoundingClientRect();

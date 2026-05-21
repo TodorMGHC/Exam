@@ -16,34 +16,35 @@
             </div>
             
             <div class="form-group mt-4">
-                <label>Language</label>
+                <label data-i18n="language">Language</label>
                 <select id="lang">
                     <option value="en">🇺🇸 English</option>
+                    <option value="bg">🇧🇬 Български</option>
                 </select>
             </div>
             
             <div class="form-group">
-                <label>Currency</label>
+                <label data-i18n="currency">Currency</label>
                 <select id="currency">
                     <option value="usd">$ US Dollar</option>
                 </select>
             </div>
             
             <div class="form-group">
-                <label>Campaign Start</label>
+                <label data-i18n="campaignStart">Campaign Start</label>
                 <input type="text" id="camp-start" value="08-May-2026">
                 <!-- Using text to mirror exact UI visually without native datepicker forced icon in some browsers, though type="date" is fine too, using text for exact styling -->
                 <i class="fa-regular fa-calendar input-icon-right"></i>
             </div>
             
             <div class="form-group">
-                <label>Campaign End</label>
+                <label data-i18n="campaignEnd">Campaign End</label>
                 <input type="text" id="camp-end" value="04-Nov-2026">
                 <i class="fa-regular fa-calendar input-icon-right"></i>
             </div>
             
             <div class="form-group mt-auto">
-                <label>Total Revenue</label>
+                <label data-i18n="totalRevenue">Total Revenue</label>
                 <div class="input-with-icon">
                     <span class="icon">$</span>
                     <input type="number" id="revenue" value="10000">
@@ -51,7 +52,7 @@
             </div>
             
             <div class="form-group">
-                <label>Avg. Order Value</label>
+                <label data-i18n="avgOrderValue">Avg. Order Value</label>
                 <div class="input-with-icon">
                     <span class="icon">$</span>
                     <input type="number" id="aov" value="1000">
@@ -69,7 +70,7 @@
                 <div class="stats-column">
                     <div class="stat-box">
                         <div class="stat-header">
-                            <span class="stat-title"><i class="fa-solid fa-folder"></i> Prospects</span>
+                            <span class="stat-title"><i class="fa-solid fa-folder"></i> <span data-i18n="prospects">Prospects</span></span>
                             <span class="stat-percent">100%</span>
                         </div>
                         <div class="stat-value" id="val-prospects">125</div>
@@ -78,7 +79,7 @@
                     
                     <div class="stat-box">
                         <div class="stat-header">
-                            <span class="stat-title"><i class="fa-solid fa-user"></i> Leads</span>
+                            <span class="stat-title"><i class="fa-solid fa-user"></i> <span data-i18n="leads">Leads</span></span>
                             <span class="stat-percent" id="pct-leads">20%</span>
                         </div>
                         <div class="stat-value" id="val-leads">25</div>
@@ -87,7 +88,7 @@
                     
                     <div class="stat-box">
                         <div class="stat-header">
-                            <span class="stat-title"><i class="fa-solid fa-trophy"></i> Customers</span>
+                            <span class="stat-title"><i class="fa-solid fa-trophy"></i> <span data-i18n="customers">Customers</span></span>
                             <span class="stat-percent" id="pct-customers">8%</span>
                         </div>
                         <div class="stat-value" id="val-customers">10</div>
@@ -98,12 +99,12 @@
             
             <div class="card sliders-card">
                 <div class="slider-group">
-                    <label>Lead Response Rate</label>
+                    <label data-i18n="leadResponseRate">Lead Response Rate</label>
                     <input type="range" id="rate-lead" min="1" max="100" value="40">
                     <div class="slider-value" id="out-lead">40.00%</div>
                 </div>
                 <div class="slider-group">
-                    <label>Prospect Response Rate</label>
+                    <label data-i18n="prospectResponseRate">Prospect Response Rate</label>
                     <input type="range" id="rate-prospect" min="1" max="100" value="20">
                     <div class="slider-value" id="out-prospect">20.00%</div>
                 </div>
